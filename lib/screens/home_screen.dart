@@ -6,6 +6,7 @@ import '../constants.dart';
 import '../widgets/custom_font.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -25,16 +26,14 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<Widget> _screens = const [
     NewsFeedScreen(),
     NotificationScreen(),
-    Center(
-      child: Text('Profile Screen'),
-    ),
+      ProfileScreen(),
   ];
 
   // Dynamic AppBar Titles
   final List<String> _titles = [
     'Peacebook',
     'Notifications',
-    'Profile',
+    'Neomi Gabejan',
   ];
 
   @override

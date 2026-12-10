@@ -1,6 +1,5 @@
-
 import 'package:material_ui/material_ui.dart';
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});

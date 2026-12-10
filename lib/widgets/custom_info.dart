@@ -62,3 +62,63 @@ class Notification extends StatelessWidget {
     );
   }
 }
+
+
+class CustomInformation extends StatelessWidget {
+  final String name;
+  final String post;
+  final String description;
+  final String? imageUrl;
+  final Icon? icon;
+
+  const CustomInformation({
+    super.key,
+    required this.name,
+    required this.post,
+    required this.description,
+    this.imageUrl,
+    this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    ImageProvider? image;
+
+    if (imageUrl != null && imageUrl!.isNotEmpty) {
+      image = imageUrl!.startsWith('http')
+          ? NetworkImage(imageUrl!)
+          : AssetImage(imageUrl!);
+    }
+
+    return ListTile(
+      leading: image != null
+          ? CircleAvatar(
+              radius: 25.r,
+              backgroundImage: image,
+            )
+          : icon ?? const Icon(Icons.info_outline),
+      title: CustomFont(
+        text: name,
+        fontSize: 14.sp,
+        color: Colors.black,
+        fontWeight: FontWeight.bold,
+      ),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          CustomFont(
+            text: post,
+            fontSize: 13.sp,
+            color: Colors.black,
+          ),
+          CustomFont(
+            text: description,
+            fontSize: 12.sp,
+            color: Colors.grey,
+          ),
+        ],
+      ),
+    );
+  }
+}
+

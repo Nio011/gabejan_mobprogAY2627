@@ -25,5 +25,6 @@ flutter:
     - assets/icons/
     - assets/images/profiles/
     - assets/images/posts/
+    - assets/images/myprofile/
 
   
