@@ -75,17 +75,23 @@ class _ProfileScreenState extends State<ProfileScreen>
           post: 'Krusty Crab',
           description: 'Description',
           imageUrl: 'assets/images/myprofile/works.png',
+          date: '2019 - Present',
+          numOfLikes: 0,
         ),
         CustomInformation(
           name: 'Studies at',
           post: 'National University',
           description: 'BSIT Major in Mobile Programming',
           imageUrl: 'assets/images/myprofile/NU.png',
+          date: '2015 - 2019',
+          numOfLikes: 0,
         ),
         CustomInformation(
           name: 'In a relationship',
           post: 'Manila',
           description: 'since 2021',
+          date: '2021 - Present',
+          numOfLikes: 0,
           icon: Icon(
             Icons.favorite,
             size: 35.sp,

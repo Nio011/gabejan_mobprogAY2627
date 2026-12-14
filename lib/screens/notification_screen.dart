@@ -99,12 +99,13 @@ class NotificationScreen extends StatelessWidget {
         return Column(
           children: [
 
-           notif.Notification(
+           notif.CustomInformation(
               name: notifications[index]['name']!,
-              profileImage: notifications[index]['profileImage']!,
+              profileImageUrl: notifications[index]['profileImage']!,
               post: notifications[index]['post']!,
               description: notifications[index]['description']!,
-              time: notifications[index]['time']!,
+              date: notifications[index]['time']!,
+              numOfLikes: 0,
             ),
 
             const Divider(),

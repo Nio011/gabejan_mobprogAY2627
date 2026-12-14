@@ -1,7 +1,6 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../constants.dart';
 import '../widgets/custom_font.dart';
 import 'newsfeed_screen.dart';
@@ -26,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<Widget> _screens = const [
     NewsFeedScreen(),
     NotificationScreen(),
-      ProfileScreen(),
+    ProfileScreen(),
   ];
 
   // Dynamic AppBar Titles
