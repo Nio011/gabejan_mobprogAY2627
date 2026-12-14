@@ -1,5 +1,3 @@
-// ignore_for_file: constant_identifier_names
-
 import 'package:material_ui/material_ui.dart';
 
 const Color FB_PRIMARY = Color(0xFF1677ff);

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../widgets/custom_info.dart' as notif;
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatelessWidget {
   const NotificationScreen({super.key});
@@ -99,12 +99,13 @@ class NotificationScreen extends StatelessWidget {
         return Column(
           children: [
 
-           notif.Notification(
+           CustomInformation(
               name: notifications[index]['name']!,
               profileImage: notifications[index]['profileImage']!,
               post: notifications[index]['post']!,
               description: notifications[index]['description']!,
-              time: notifications[index]['time']!,
+              date: notifications[index]['time']!,
+              numOfLikes: 0,
             ),
 
             const Divider(),

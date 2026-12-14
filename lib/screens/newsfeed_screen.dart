@@ -1,119 +1,119 @@
-
 import 'package:material_ui/material_ui.dart';
 import '../widgets/post_card.dart';
-
+ 
+class Post {
+  const Post({
+    required this.userName,
+    required this.content,
+    required this.date,
+    this.likes = 0,
+    this.postImage,
+    this.profileImage,
+  });
+ 
+  final String userName;
+  final String content;
+  final String date;
+  final int likes;
+  final String? postImage;
+  final String? profileImage;
+}
+ 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
-
+ 
+ //List of 10 Posts
+static const List<Post> _posts = [
+      Post(
+        userName: 'Blobbie',
+        content: 'hindi porket isda ako ay hindi na ako makakain ng baboy',
+        date: 'November 20',
+        likes: 120,
+        profileImage: 'assets/images/profiles/blob.jpg',
+      ),
+      Post(
+        userName: 'Cattie',
+        content: 'look at my bibi!',
+        date: 'November 21',
+        likes: 250,
+        postImage: 'assets/images/posts/post1.jpg',
+        profileImage: 'assets/images/profiles/cat.jpg',
+      ),
+      Post(
+        userName: 'Xien Xao Peng',
+        content: 'No rizz but has skillz',
+        date: 'November 22',
+        likes: 85,
+        postImage: 'assets/images/posts/post4.jpg',
+        profileImage: 'assets/images/profiles/chinese.jpg',
+      ),
+      Post(
+        userName: 'Kio Batumbakal',
+        content: 'idol ko si Allen, kalbo.',
+        date: 'November 23',
+        likes: 310,
+        postImage: 'assets/images/posts/post3.jpg',
+        profileImage: 'assets/images/profiles/keonheo.jpg',
+      ),
+      Post(
+        userName: 'Jeo Ong',
+        content: 'pano ba maging seagull na yan ha?',
+        date: 'November 24',
+        likes: 95,
+        profileImage: 'assets/images/profiles/Jeo.jpg',
+      ),
+      Post(
+        userName: 'Gehleeyaaa',
+        content: 'I really like seagulls!!.',
+        date: 'November 24',
+        likes: 180,
+        profileImage: 'assets/images/profiles/gehlee.jpg',
+      ),
+      Post(
+        userName: 'Ilya Rozanov',
+        content: 'Cravings: Lumpiang Sariwa mo.',
+        date: 'November 27',
+        likes: 140,
+        profileImage: 'assets/images/profiles/ilya.jpg',
+      ),
+      Post(
+        userName: 'Shane Hollander ',
+        content: 'Fridays w lumpiang sariwa are the best.',
+        date: 'November 27',
+        likes: 420,
+        postImage: 'assets/images/posts/post5.jpg',
+        profileImage: 'assets/images/profiles/hudson.jpg',
+      ),
+      Post(
+        userName: 'Monki',
+        content: 'Closer, closer ~.',
+        date: 'November 28',
+        likes: 200,
+        profileImage: 'assets/images/profiles/monkey.jpg',
+      ),
+      Post(
+        userName: 'Tony Stark',
+        content: 'Fitcheck',
+        date: 'November 29',
+        likes: 350,
+        postImage: 'assets/images/posts/post2.jpg',
+        profileImage: 'assets/images/profiles/Ironman.jpg',
+      ),
+    ];
+ 
   @override
   Widget build(BuildContext context) {
-
-    // List of 10 Posts
-    final List<Map<String, dynamic>> posts = [
-
-      {
-        'userName': 'Blobbie',
-        'profileImage': 'assets/images/profiles/blob.jpg',
-        'postContent': 'hindi porket isda ako ay hindi na ako makakain ng baboy',
-        'date': 'November 20',
-        'numOfLikes': 120,
-        'postImage': null,
-      },
-
-      {
-        'userName': 'Cattie',
-        'profileImage': 'assets/images/profiles/cat.jpg',
-        'postContent': 'look at my bibi!',
-        'date': 'November 21',
-        'numOfLikes': 250,
-        'postImage': 'assets/images/posts/post1.jpg',
-      },
-
-      {
-        'userName': 'Xien Xao Peng',
-        'profileImage': 'assets/images/profiles/chinese.jpg',
-        'postContent': 'No rizz but has skillz',
-        'date': 'November 22',
-        'numOfLikes': 85,
-        'postImage': 'assets/images/posts/post4.jpg',
-      },
-
-      {
-        'userName': 'Kio Batumbakal',
-        'profileImage': 'assets/images/profiles/keonheo.jpg',
-        'postContent': 'idol ko si Allen, kalbo.',
-        'date': 'November 23',
-        'numOfLikes': 310,
-        'postImage': 'assets/images/posts/post3.jpg',
-      },
-
-      {
-        'userName': 'Jeo Ong',
-        'profileImage': 'assets/images/profiles/Jeo.jpg',
-        'postContent': 'pano ba maging seagull na yan ha?',
-        'date': 'November 24',
-        'numOfLikes': 95,
-        'postImage': null,
-      },
-
-      {
-        'userName': 'Gehleeyaaa',
-        'profileImage': 'assets/images/profiles/gehlee.jpg',
-        'postContent': 'I really like seagulls!!.',
-        'date': 'November 24',
-        'numOfLikes': 180,
-        'postImage': null,
-      },
-
-      {
-        'userName': 'Ilya Rozanov',
-        'profileImage': 'assets/images/profiles/ilya.jpg',
-        'postContent': 'Cravings: Lumpiang Sariwa mo.',
-        'date': 'November 27',
-        'numOfLikes': 140,
-        'postImage': null,
-      },
-
-      {
-        'userName': 'Shane Hollander ',
-        'profileImage': 'assets/images/profiles/hudson.jpg',
-        'postContent': 'Fridays w lumpiang sariwa are the best.',
-        'date': 'November 27',
-        'numOfLikes': 420,
-        'postImage': 'assets/images/posts/post5.jpg',
-      },
-
-      {
-        'userName': 'Monki',
-        'profileImage': 'assets/images/profiles/monkey.jpg',
-        'postContent': 'Closer, closer ~.',
-        'date': 'November 28',
-        'numOfLikes': 200,
-        'postImage': null,
-      },
-
-      {
-        'userName': 'Tony Stark',
-        'profileImage': 'assets/images/profiles/Ironman.jpg',
-        'postContent': 'Fitcheck',
-        'date': 'November 29',
-        'numOfLikes': 350,
-        'postImage': 'assets/images/posts/post2.jpg',
-      },
-    ];
-
-    // Display all 10 Posts
     return ListView.builder(
-      itemCount: posts.length,
-
+      itemCount: _posts.length,
       itemBuilder: (context, index) {
-        return PostCard(
-          userName: posts[index]['userName'],
-          profileImageUrl: posts[index]['profileImage'],
-          postContent: posts[index]['postContent'],
-          date: posts[index]['date'],
-          numOfLikes: posts[index]['numOfLikes'],
-          imageUrl: posts[index]['postImage'],
+        final p = _posts[index];
+        return NewsFeedCard(
+          userName: p.userName,
+          postContent: p.content,
+          date: p.date,
+          numOfLikes: p.likes,
+          postImage: p.postImage,
+          profileImage: p.profileImage,
         );
       },
     );

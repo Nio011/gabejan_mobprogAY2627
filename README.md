@@ -8,4 +8,4 @@ I managed to create the posts and notifications efficiently by using Lists and M
 #discussion
 I reused two widgets to build my profile screen. One of the challenges I encountered was maintaining consistency in class names, as renaming the two widgets affected other parts of the code. However, the process was relatively easy since Flutter is designed to allow widgets to be reused and integrated across different screens.
 
-
+Lab Act 4: Discussion 
